@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNTAXIS 已搬遷</title>
+<style>body{font-family:system-ui,sans-serif;background:#F8F6F1;color:#18181B;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.7}a.btn{display:inline-block;background:#2B2B2B;color:#F5F3EE;padding:10px 18px;border-radius:8px;text-decoration:none;margin:8px 8px 8px 0}button{padding:10px 18px;border-radius:8px;border:1px solid #C8A96A;background:#fff;cursor:pointer}</style></head>
+<body><h1>SYNTAXIS 已搬到新網址</h1>
+<p>新網址：<a href="https://bible-syntaxis.vercel.app/">https://bible-syntaxis.vercel.app/</a></p>
+<p>如果你之前喺舊版儲存過筆記，筆記仲喺呢個瀏覽器入面，唔會自動跟去新網址。撳下面個掣可以將舊筆記匯出做 JSON 檔保存。</p>
+<p><button id="exp">匯出舊筆記 (JSON)</button><a class="btn" href="https://bible-syntaxis.vercel.app/">去新版 →</a></p>
+<p id="msg"></p>
+<script>
+document.getElementById('exp').onclick=function(){
+  var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k);}
+  if(!Object.keys(data).length){document.getElementById('msg').textContent='呢個瀏覽器冇搵到舊筆記。';return;}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='syntaxis-old-notes.json';a.click();
+};
+// preserve deep-link query (e.g. ?ref=Rom.12.1-2&mode=preacher)
+if(location.search){var b=document.querySelector('a.btn');b.href='https://bible-syntaxis.vercel.app/'+location.search;}
+</script></body></html>
